@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>중부길 | 중부대학교 고양창의캠퍼스 지도</title>
+    <link rel="icon" href="brand.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <button class="brand" id="home" aria-label="중부길 처음으로">
+        <img src="brand.svg" alt="" width="36" height="36" />
+        중부길
+      </button>
+      <span class="campusName">
+        <span>중부대학교</span>
+        고양창의캠퍼스
+      </span>
+      <button id="showPlans" type="button" aria-haspopup="dialog">층별 도면</button>
+      <button id="information" class="bare" aria-label="지도 정보" data-icon="info"></button>
+    </header>
+    <main id="mapzone" aria-label="지도">
+      <div id="plane"></div>
+      <div id="switcher"></div>
+      <div id="controls">
+        <button id="fit" data-icon="fit" aria-label="지도 전체 보기"></button>
+        <div class="zoom">
+          <button id="plus" aria-label="지도 확대" data-icon="plus"></button>
+          <button id="minus" aria-label="지도 축소" data-icon="minus"></button>
+        </div>
+      </div>
+      <div id="caption"></div>
+      <div id="selection"></div>
+    </main>
+    <aside id="panel" aria-label="경로 검색과 안내">
+      <button id="grip" aria-label="검색창 펼치기 또는 접기"><span></span></button>
+      <div id="searchbox">
+        <div class="panelTitle">
+          <h1>길찾기</h1>
+          <button id="reset" class="small"></button>
+        </div>
+        <form id="routeform">
+          <div id="fields">
+            <div class="connector"></div>
+            <label class="from">
+              <span class="dot"></span>
+              <input
+                id="from"
+                placeholder="출발지 검색"
+                type="text"
+                autocomplete="off"
+                aria-label="출발지"
+                enterkeyhint="search"
+                spellcheck="false"
+              />
+              <button
+                type="button"
+                class="clear"
+                data-clear="from"
+                data-icon="x"
+                aria-label="출발지 지우기"
+              ></button>
+            </label>
+            <label class="to">
+              <span class="dot"></span>
+              <input
+                id="to"
+                placeholder="도착지 검색 (예: C6-433)"
+                type="text"
+                aria-label="도착지"
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="search"
+              />
+              <button
+                type="button"
+                class="clear"
+                data-clear="to"
+                data-icon="x"
+                aria-label="도착지 지우기"
+              ></button>
+            </label>
+            <button
+              id="swap"
+              type="button"
+              data-icon="swap"
+              aria-label="출발지와 도착지 바꾸기"
+              title="출발지와 도착지 바꾸기"
+            ></button>
+          </div>
+          <button id="submit" type="submit" class="primary"></button>
+        </form>
+        <button id="shortcut" type="button">자주 찾는 장소 · 즐겨찾기</button>
+      </div>
+      <div id="body"></div>
+    </aside>
+    <dialog id="atlas" aria-labelledby="atlasTitle">
+      <div class="atlasBar">
+        <h2 id="atlasTitle">층별 도면</h2>
+        <span>중부대학교 고양창의캠퍼스</span>
+        <button class="close" data-icon="x" id="atlasClose" aria-label="층별 도면 닫기"></button>
+      </div>
+      <div class="atlasBody">
+        <nav class="atlasNav" aria-label="도면 선택">
+          <div id="planBuildings"></div>
+          <div id="planFloors"></div>
+        </nav>
+        <section id="planPage" aria-live="polite"></section>
+      </div>
+    </dialog>
+    <dialog id="info" aria-labelledby="infoTitle">
+      <div class="rowHead">
+        <h2 id="infoTitle">지도 정보</h2>
+        <button aria-label="닫기" data-icon="x" id="closeInfo"></button>
+      </div>
+      <div id="infotext"></div>
+    </dialog>
+    <div role="status" id="toast" aria-live="polite"></div>
+  </body>
+</html>
